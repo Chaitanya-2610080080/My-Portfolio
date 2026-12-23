@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Chaitanya Gaur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1 class="page-title">Get In Touch</h1>
+    <p>Thanks for visiting my portfolio. Here are a few details about me and my work.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Name</h3>
+            <p>Chaitanya Gaur</p>
+        </div>
+        <div class="card">
+            <h3>Email</h3>
+            <p><a href="mailto:chaitanya.gaur@klh.edu.in">chaitanya.gaur@klh.edu.in</a></p>
+        </div>
+        <div class="card">
+            <h3>Course</h3>
+            <p>B.Tech, Artificial Intelligence &amp; Data Science</p>
+        </div>
+        <div class="card">
+            <h3>University</h3>
+            <p>K.L. University</p>
+        </div>
+        <div class="card">
+            <h3>Project Highlight</h3>
+            <p>Local bus commute project presented at Idea Expo</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top:40px;">Send Me a Message</h2>
+    <p>Fill in the form and your email app will open with the message ready to send.</p>
+
+    <div class="card contact-form">
+        <form id="contactForm">
+            <input type="text" id="senderName" placeholder="Your Name" aria-label="Your name" required>
+            <input type="email" id="senderEmail" placeholder="Your Email" aria-label="Your email" required>
+            <input type="text" id="messageSubject" placeholder="Subject" aria-label="Subject" required>
+            <textarea id="messageBody" rows="5" placeholder="Your Message" aria-label="Your message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Chaitanya Gaur | All Rights Reserved</p>
+</footer>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const subject = document.getElementById("messageSubject").value.trim();
+        const message = document.getElementById("messageBody").value.trim();
+        const body = `From: ${name}\nReply to: ${email}\n\n${message}`;
+        const mailto = `mailto:chaitanya.gaur@klh.edu.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailto;
+    });
+</script>
+
+</body>
+</html>
